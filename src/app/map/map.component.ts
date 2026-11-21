@@ -17,6 +17,7 @@ import { elevationAt, latLonAt, slopeAt } from '../core/terrain-profile';
 import { MissionService } from '../core/mission.service';
 import { routePoints } from '../core/route';
 import type { ImageManifest, Mode, Point, ScienceMarker } from '../core/models';
+import { MAP_LAYER_TOAST_ID, UxToastService } from '../ui/toast/ux-toast.service';
 
 export interface DisplayRoutePoint {
   id: string;
@@ -83,6 +84,7 @@ export class MapComponent implements AfterViewInit, OnDestroy {
 
   readonly mission = inject(MissionService);
   private readonly terrainSuggestion = inject(TerrainSuggestionStore);
+  private readonly toast = inject(UxToastService);
   readonly imageDisplayState = signal<ImageDisplayState>('loading');
   readonly imageDisplayError = signal<string | null>(null);
   readonly canResetView = computed(
@@ -170,6 +172,8 @@ export class MapComponent implements AfterViewInit, OnDestroy {
         ? this.showSlope
         : this.showMineral
     ).set(on);
+    const label = which === 'relief' ? 'Relief' : which === 'slope' ? 'Slope' : 'Sulfates (CRISM)';
+    this.toast.info(`${label} layer ${on ? 'enabled' : 'hidden'}`, MAP_LAYER_TOAST_ID);
   }
   readonly activeModeLabel = computed(() => {
     switch (this.mission.mode()) {
@@ -399,7 +403,10 @@ export class MapComponent implements AfterViewInit, OnDestroy {
   }
 
   setLayerVisible(id: 'imagery' | 'markers', event: Event): void {
-    this.mission.setLayer(id, (event.target as HTMLInputElement).checked);
+    const on = (event.target as HTMLInputElement).checked;
+    this.mission.setLayer(id, on);
+    const label = id === 'imagery' ? 'Imagery' : 'Markers';
+    this.toast.info(`${label} layer ${on ? 'enabled' : 'hidden'}`, MAP_LAYER_TOAST_ID);
   }
 
   zoomIn(): void {

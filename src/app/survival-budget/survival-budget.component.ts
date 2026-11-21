@@ -6,6 +6,7 @@ import { PreparationService } from '../survival-brief/preparation.service';
 import { BudgetInputs, validInputs } from './budget';
 import { clock, MissionBriefStore } from '../core/mission-brief.store';
 import { ElevationProfileComponent } from '../terrain/elevation-profile.component';
+import { UxToastService } from '../ui/toast/ux-toast.service';
 @Component({
   selector: 'app-survival-budget',
   standalone: true,
@@ -18,6 +19,7 @@ export class SurvivalBudgetComponent {
   readonly preparation = inject(PreparationService);
   private readonly document = inject(DOCUMENT);
   private readonly store = inject(MissionBriefStore);
+  private readonly toast = inject(UxToastService);
   /** Shared with the map HUD and the demo walk. */
   readonly inputs = this.store.inputs;
   readonly profile = this.store.profile;
@@ -197,5 +199,6 @@ export class SurvivalBudgetComponent {
     link.download = 'marswalk-survival-brief.txt';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 0);
+    this.toast.success('Combined survival brief (.txt) downloaded');
   }
 }

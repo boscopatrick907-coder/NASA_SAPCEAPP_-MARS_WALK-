@@ -3,16 +3,19 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { MAX_MISSION_IMPORT_BYTES, MissionService } from './core/mission.service';
 import { ShellComponent } from './ui/shell/shell.component';
 import { PwaPanelComponent } from './core/pwa-panel.component';
+import { UxToastService } from './ui/toast/ux-toast.service';
+import { UxToasterComponent } from './ui/toast/ux-toaster.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [EnvironmentContextComponent, ShellComponent, PwaPanelComponent],
+  imports: [EnvironmentContextComponent, ShellComponent, PwaPanelComponent, UxToasterComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
   readonly mission = inject(MissionService);
+  private readonly toast = inject(UxToastService);
   private readonly missionJson = signal<string | null>(null);
   private fileRequest = 0;
 
@@ -59,8 +62,14 @@ export class App {
     if (raw === null || this.readingMission() || this.mission.dataStatus() !== 'ready') return;
 
     const result = this.mission.importMission(raw);
-    this.transferMessage.set(
-      result.ok ? 'Mission imported and saved on this device.' : (result.error ?? 'Import failed.'),
-    );
+    const message = result.ok
+      ? 'Mission imported and saved on this device.'
+      : (result.error ?? 'Import failed.');
+    this.transferMessage.set(message);
+    if (result.ok) {
+      this.toast.success(message);
+    } else {
+      this.toast.error(message);
+    }
   }
 }

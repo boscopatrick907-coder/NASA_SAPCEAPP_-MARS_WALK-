@@ -3,6 +3,7 @@ import { LayerId } from '../../core/models';
 import { MissionService } from '../../core/mission.service';
 import { PwaService } from '../../core/pwa.service';
 import { ThemeService } from '../theme.service';
+import { UxToastService } from '../toast/ux-toast.service';
 
 @Component({
   selector: 'app-header',
@@ -14,6 +15,7 @@ export class HeaderComponent {
   private missionService = inject(MissionService);
   private themeService = inject(ThemeService);
   private pwaService = inject(PwaService);
+  private toast = inject(UxToastService);
 
   readonly dataStatus = this.missionService.dataStatus;
   readonly image = this.missionService.image;
@@ -119,5 +121,6 @@ export class HeaderComponent {
 
   onExport(): void {
     this.missionService.exportMission();
+    this.toast.success('Mission JSON exported');
   }
 }

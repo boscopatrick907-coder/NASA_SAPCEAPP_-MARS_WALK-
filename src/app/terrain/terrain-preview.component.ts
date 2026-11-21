@@ -26,6 +26,7 @@ import type {
   TerrainRouteRequestPayload,
 } from '../terrain-planner/terrain-planner.models';
 import { TerrainPreviewService } from './terrain-preview.service';
+import { UxToastService } from '../ui/toast/ux-toast.service';
 
 type Loose = Record<string, unknown>;
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v : null);
@@ -49,7 +50,7 @@ const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : n
         (requestPreview)="onRequest($event)"
         (cancelPreview)="preview.cancel()"
         (acceptPreview)="onAccept($event)"
-        (rejectPreview)="preview.reject()"
+        (rejectPreview)="onReject()"
       />
       @if (acceptMessage(); as msg) {
         <p role="status">{{ msg }}</p>
@@ -77,6 +78,7 @@ export class TerrainPreviewComponent implements OnInit {
   readonly mission = inject(MissionService);
   readonly terrain = inject(TerrainService);
   readonly preview = inject(TerrainPreviewService);
+  private readonly toast = inject(UxToastService);
   readonly acceptMessage = signal<string | null>(null);
 
   ngOnInit(): void {
@@ -200,5 +202,15 @@ export class TerrainPreviewComponent implements OnInit {
         ? 'Suggested route applied. Use Undo to restore your previous route, or Save Route to keep it.'
         : (r.error ?? 'The suggestion could not be applied.'),
     );
+    if (r.ok) {
+      this.toast.success('Terrain preview accepted — save route to persist');
+    } else {
+      this.toast.error(r.error ?? 'The suggestion could not be applied.');
+    }
+  }
+
+  onReject(): void {
+    this.preview.reject();
+    this.toast.info('Terrain preview dismissed');
   }
 }

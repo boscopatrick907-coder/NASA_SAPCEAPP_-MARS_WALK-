@@ -75,14 +75,14 @@ $m: var(--mars-accent);
   &[open] > summary .dot-status-ready {
     --dot: #{$g};
   }
+  &[open] > summary .chev {
+    transform: rotate(180deg);
+  }
   .dot-status-loading {
     --dot: var(--warning-amber);
   }
   .dot-status-error {
     --dot: #{$e};
-  }
-  .chev {
-    transform: rotate(180deg);
   }
 }
 .status-menu .summary-dot {
@@ -97,6 +97,7 @@ $m: var(--mars-accent);
 .chev {
   color: $s;
   font-size: 11px;
+  transition: transform 160ms ease;
 }
 .status-dropdown {
   position: absolute;
@@ -247,6 +248,11 @@ $m: var(--mars-accent);
 .theme-toggle-btn {
   color: $s;
   border-color: var(--border-control);
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 150ms ease;
   .btn-icon {
     width: 18px;
     height: 18px;
@@ -254,6 +260,9 @@ $m: var(--mars-accent);
   &:hover {
     color: $p;
     border-color: var(--border-focus);
+  }
+  &:active {
+    transform: scale(0.97);
   }
 }
 .action-btn {
@@ -265,8 +274,16 @@ $m: var(--mars-accent);
   color: var(--on-accent);
   font-size: var(--text-sm);
   font-weight: 700;
+  transition:
+    filter 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
   &:hover {
     filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+  &:active {
+    transform: scale(0.98);
   }
 }
 @media (max-width: 900px) {
@@ -301,5 +318,17 @@ $m: var(--mars-accent);
   }
   .brand-title {
     font-size: var(--text-base);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chev,
+  .theme-toggle-btn,
+  .action-btn {
+    transition: none;
+  }
+  .theme-toggle-btn:active,
+  .action-btn:hover,
+  .action-btn:active {
+    transform: none;
   }
 }

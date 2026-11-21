@@ -73,8 +73,15 @@ $u: var(--text-secondary);
   font-size: var(--text-sm);
   font-weight: 700;
   cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
   &:hover {
     background: rgb(255 138 76 / 0.24);
+  }
+  &:active {
+    transform: scale(0.98);
   }
   &:focus-visible {
     outline: 2px solid $f;
@@ -101,6 +108,19 @@ app-map {
 }
 .tab-panel {
   min-width: 0;
+  &:not([hidden]) {
+    animation: tab-panel-enter 140ms ease both;
+  }
+}
+@keyframes tab-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .workspace-footer,
 .status-left {
@@ -158,9 +178,17 @@ app-map {
   font-size: 12px;
   color: $u;
   background: 0;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
   &:hover {
     background: $c;
     color: $t;
+  }
+  &:active {
+    transform: scale(0.98);
   }
 }
 .panel-resizer {
@@ -192,6 +220,10 @@ app-map {
   height: 48px;
   border-radius: 2px;
   background: $b;
+  transition:
+    background-color 150ms ease,
+    height 150ms ease,
+    width 150ms ease;
 }
 .side-panel {
   background: var(--panel-bg);
@@ -235,9 +267,17 @@ app-map {
   font-weight: 600;
   color: $u;
   background: 0;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
   &:hover {
     color: $t;
     background: var(--bg-card-hover);
+  }
+  &:active {
+    transform: scale(0.98);
   }
   &.active {
     color: var(--on-accent);
@@ -316,5 +356,21 @@ app-map {
     width: 100% !important;
     border-top: 0;
     overflow: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel:not([hidden]) {
+    animation: none;
+  }
+  .tab-btn,
+  .demo-btn,
+  .panel-toggle-btn,
+  .resizer-bar {
+    transition: none;
+  }
+  .tab-btn:active,
+  .demo-btn:active,
+  .panel-toggle-btn:active {
+    transform: none;
   }
 }

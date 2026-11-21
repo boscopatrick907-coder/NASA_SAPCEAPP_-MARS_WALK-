@@ -41,6 +41,21 @@
   background: var(--bg-surface);
   color: var(--text-primary);
   cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.map-toolbar label:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-control);
+}
+
+.map-toolbar label:has(input:checked) {
+  border-color: var(--science-cyan);
+  background: var(--science-cyan-bg);
+}
+
+.map-toolbar label:active {
+  transform: scale(0.97);
 }
 
 .map-toolbar input {
@@ -447,5 +462,12 @@ a:focus-visible {
 
   .marker-details dd + dt {
     margin-top: 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-toolbar label {
+    transition: none;
+    transform: none;
   }
 }

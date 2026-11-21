@@ -3,6 +3,7 @@ import { Assessment, ImageManifest, Mode, Point, Route } from '../core/models';
 import { MissionService } from '../core/mission.service';
 import { SurvivalBudgetComponent } from '../survival-budget/survival-budget.component';
 import { routePoints } from '../core/route';
+import { UxToastService } from '../ui/toast/ux-toast.service';
 
 @Component({
   selector: 'app-route-planner',
@@ -13,6 +14,7 @@ import { routePoints } from '../core/route';
 })
 export class RoutePlannerComponent {
   private missionService = inject(MissionService);
+  private toast = inject(UxToastService);
 
   readonly mode: Signal<Mode> = this.missionService.mode;
   readonly route: Signal<Route> = this.missionService.route;
@@ -61,19 +63,24 @@ export class RoutePlannerComponent {
 
   undo(): void {
     this.missionService.undoRoute();
+    this.toast.info('Undid last route step');
   }
 
   clear(): void {
     this.missionService.clearRoute();
     this.setFeedback('Route cleared. You can use Undo to restore it.', 'success');
+    this.toast.info('Route cleared — use Undo to restore');
   }
 
   save(): void {
     const res = this.missionService.saveRoute();
     if (res.ok) {
       this.setFeedback('Route saved locally for active raster.', 'success');
+      this.toast.success('Route saved locally');
     } else {
-      this.setFeedback(res.error ?? 'Failed to save route.', 'error');
+      const error = res.error ?? 'Failed to save route.';
+      this.setFeedback(error, 'error');
+      this.toast.error(error);
     }
   }
 
@@ -81,8 +88,11 @@ export class RoutePlannerComponent {
     const res = this.missionService.loadRoute();
     if (res.ok) {
       this.setFeedback('Route loaded successfully.', 'success');
+      this.toast.success('Saved route loaded');
     } else {
-      this.setFeedback(res.error ?? 'Failed to load route.', 'error');
+      const error = res.error ?? 'Failed to load route.';
+      this.setFeedback(error, 'error');
+      this.toast.error(error);
     }
   }
 

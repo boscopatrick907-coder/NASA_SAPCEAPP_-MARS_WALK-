@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal, Signal } from '@angular/core';
 import { Observation, Point, Route } from '../core/models';
 import { MissionService } from '../core/mission.service';
+import { UxToastService } from '../ui/toast/ux-toast.service';
 
 @Component({
   selector: 'app-notebook',
@@ -10,6 +11,7 @@ import { MissionService } from '../core/mission.service';
 })
 export class NotebookComponent {
   private missionService = inject(MissionService);
+  private toast = inject(UxToastService);
 
   readonly observations: Signal<readonly Observation[]> = this.missionService.observations;
   readonly image = this.missionService.image;
@@ -113,6 +115,7 @@ export class NotebookComponent {
       this.draftText.set('');
       this.attachStartLocation.set(false);
       this.setFeedback('Observation saved to local mission log.', 'success');
+      this.toast.success('Field observation saved locally');
     } else {
       // Storage or validation failed: draftText is preserved!
       this.setFeedback(

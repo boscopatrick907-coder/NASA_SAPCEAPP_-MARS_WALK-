@@ -134,6 +134,7 @@ export type HudAction = 'demo' | 'planner';
       line-height: 1.2;
       color: var(--text-primary);
       white-space: nowrap;
+      transition: color 180ms ease;
     }
     small {
       margin-left: 2px;
@@ -167,6 +168,9 @@ export type HudAction = 'demo' | 'planner';
       font-size: 11px;
       font-weight: 700;
       vertical-align: middle;
+      transition:
+        background-color 180ms ease,
+        color 180ms ease;
     }
     .cta {
       flex: none;
@@ -180,6 +184,18 @@ export type HudAction = 'demo' | 'planner';
       font: inherit;
       font-weight: 700;
       cursor: pointer;
+      transition:
+        transform 150ms ease,
+        filter 150ms ease,
+        box-shadow 150ms ease;
+    }
+    .cta:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgb(255 122 61 / 0.38);
+    }
+    .cta:active {
+      transform: scale(0.98);
     }
     .cta:focus-visible {
       outline: 3px solid var(--border-focus);
@@ -207,6 +223,15 @@ export type HudAction = 'demo' | 'planner';
     @media (prefers-reduced-motion: reduce) {
       .pulse {
         animation: none;
+      }
+      dd,
+      .flag,
+      .cta {
+        transition: none;
+      }
+      .cta:hover,
+      .cta:active {
+        transform: none;
       }
     }
   `,
